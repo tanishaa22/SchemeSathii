@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: header('About & NLP Methodology')}"></head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="bg-primary bg-gradient text-white py-4 shadow-sm">
+    <div class="container">
+        <h2 class="fw-bold mb-1">About SchemeSaathi & NLP Methodology</h2>
+        <p class="text-light small mb-0">Project Background, Mathematical Foundations, Architecture, and Viva Reference Guide</p>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row g-4">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <!-- 1. Problem Statement -->
+            <div class="card border rounded-4 shadow-sm p-4 mb-4">
+                <h4 class="fw-bold text-primary mb-3">
+                    <i class="bi bi-question-diamond me-2"></i>1. Problem Statement
+                </h4>
+                <p class="text-secondary">
+                    India administers thousands of Central and State Government welfare schemes across agriculture, education, health, and social welfare. However, ordinary citizens encounter significant hurdles when searching for relevant programs:
+                </p>
+                <ul class="text-secondary">
+                    <li>Citizens often lack knowledge of exact scheme acronyms or official nomenclature (e.g. searching <em>"free hospital treatment for poor"</em> instead of <em>"AB-PMJAY"</em>).</li>
+                    <li>Traditional relational database search (SQL <code>LIKE '%term%'</code>) fails when natural-language queries use different sentence structure or grammatical variants.</li>
+                    <li>Navigating complex official guidelines across multiple ministries is cumbersome without an intelligent text-matching engine.</li>
+                </ul>
+            </div>
+
+            <!-- 2. Project Objectives -->
+            <div class="card border rounded-4 shadow-sm p-4 mb-4">
+                <h4 class="fw-bold text-primary mb-3">
+                    <i class="bi bi-bullseye me-2"></i>2. Main Objectives
+                </h4>
+                <ol class="text-secondary mb-0">
+                    <li class="mb-2"><strong>Implement Genuine NLP:</strong> Use text preprocessing, tokenization, stop-word filtering, TF-IDF vectorization, and Cosine Similarity to compare natural-language user queries with government welfare scheme descriptions.</li>
+                    <li class="mb-2"><strong>Maintain Clear Separation of Concerns:</strong> Python Flask executes the mathematical NLP computation; Java Spring Boot handles web routing, validation, database persistence, and Thymeleaf rendering.</li>
+                    <li class="mb-2"><strong>Beginner-Friendly & Viva-Ready:</strong> Avoid opaque black-box deep learning models or paid APIs; implement foundational NLP techniques that an MCA student can thoroughly explain and defend.</li>
+                    <li><strong>Transparent Search Scoring:</strong> Emphasize that similarity scores reflect linguistic and topical relevance, not formal legal eligibility.</li>
+                </ol>
+            </div>
+
+            <!-- 3. NLP Pipeline Explained -->
+            <div class="card border rounded-4 shadow-sm p-4 mb-4">
+                <h4 class="fw-bold text-primary mb-3">
+                    <i class="bi bi-gear-wide-connected me-2"></i>3. Step-by-Step NLP Pipeline
+                </h4>
+
+                <div class="mb-3">
+                    <h6 class="fw-bold text-dark">Step 1: Text Preprocessing & Cleaning</h6>
+                    <p class="text-secondary small">
+                        Raw text undergoes lowercase conversion, removal of HTML tags, URLs, and punctuation. Multiple whitespace characters are collapsed.
+                    </p>
+                </div>
+
+                <div class="mb-3">
+                    <h6 class="fw-bold text-dark">Step 2: Tokenization & Intelligent Stop-Word Removal</h6>
+                    <p class="text-secondary small">
+                        Using NLTK's <code>word_tokenize</code>, sentences are split into individual tokens. Common stop-words (<em>is, the, in</em>) are removed, but critical conditional qualifiers (<strong>not, without, no, under, above</strong>) are explicitly preserved so eligibility constraints are not distorted.
+                    </p>
+                </div>
+
+                <div class="mb-3">
+                    <h6 class="fw-bold text-dark">Step 3: Searchable Document Composition</h6>
+                    <p class="text-secondary small">
+                        For each scheme, multiple textual fields (Scheme Name, Category, Target Group, Description, Benefits, Eligibility, and State) are concatenated. The scheme title is repeated with a 2&times; weight to give high salience to direct name matches.
+                    </p>
+                </div>
+
+                <div class="mb-3">
+                    <h6 class="fw-bold text-dark">Step 4: TF-IDF Vectorization</h6>
+                    <p class="text-secondary small">
+                        Scikit-learn's <code>TfidfVectorizer</code> builds unigram and bigram features:
+                    </p>
+                    <div class="bg-light p-3 rounded small mb-2">
+                        <strong>Term Frequency (TF):</strong> <code>TF(t, d) = (count of term t in doc d) / (total words in d)</code><br>
+                        <strong>Inverse Document Frequency (IDF):</strong> <code>IDF(t) = ln((1 + N) / (1 + DF(t))) + 1</code><br>
+                        <strong>TF-IDF Weight:</strong> <code>TF-IDF(t, d) = TF(t, d) &times; IDF(t)</code>
+                    </div>
+                </div>
+
+                <div>
+                    <h6 class="fw-bold text-dark">Step 5: Cosine Similarity & Ranking</h6>
+                    <p class="text-secondary small">
+                        Measures the cosine of the angle between query vector <code>Q</code> and document vector <code>D</code>. Because L2 normalization is applied, similarity simplifies to the dot product:
+                    </p>
+                    <div class="bg-light p-3 rounded small">
+                        <code>Cosine Similarity = Q &middot; D = &sum; (q_i &times; d_i)</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Information Retrieval Evaluation -->
+            <div class="card border rounded-4 shadow-sm p-4 mb-4">
+                <h4 class="fw-bold text-primary mb-3">
+                    <i class="bi bi-clipboard-data me-2"></i>4. Evaluation Methodology: Precision@5
+                </h4>
+                <p class="text-secondary">
+                    In search engines, citizens rarely examine more than the top 5 results. Therefore, search quality is evaluated using <strong>Precision@5</strong>:
+                </p>
+                <div class="bg-light p-3 rounded mb-3 small text-center">
+                    <span class="fs-6 fw-bold">Precision@5 = (Number of Relevant Schemes in Top 5 Results) / 5</span>
+                </div>
+                <p class="text-secondary small mb-0">
+                    A benchmark suite across Education, Agriculture, Health, Housing, Women's Welfare, and Employment runs during evaluation to calculate the Mean Precision@5 score.
+                </p>
+            </div>
+
+            <!-- 5. System Limitations -->
+            <div class="card border rounded-4 shadow-sm p-4">
+                <h4 class="fw-bold text-danger mb-3">
+                    <i class="bi bi-shield-slash me-2"></i>5. Project Limitations (Viva Discussion Point)
+                </h4>
+                <ul class="text-secondary small mb-0">
+                    <li class="mb-2"><strong>Lexical Dependence:</strong> TF-IDF relies on exact term overlap and n-grams. If a user searches for <em>"stipend"</em> and a scheme only uses <em>"financial assistance"</em>, it may score lower unless n-grams bridge the terms.</li>
+                    <li class="mb-2"><strong>Out-of-Vocabulary (OOV) Terms:</strong> Words with typos or slang not present in the indexed dataset receive a weight of zero.</li>
+                    <li class="mb-2"><strong>No Legal Verification:</strong> Natural language matching cannot verify whether an individual applicant actually meets income limits, land records, or age certificates.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Sidebar Architecture & Tech Stack -->
+        <div class="col-lg-4">
+            <div class="card border rounded-4 shadow-sm p-4 mb-4">
+                <h5 class="fw-bold text-dark mb-3">System Architecture</h5>
+                <div class="bg-light p-3 rounded-3 small font-monospace text-secondary mb-3">
+                    [Browser / UI]<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&darr; (HTTP/HTML)<br>
+                    [Spring Boot 3 (Port 8080)]<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&darr;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&darr;<br>
+                    [MySQL DB]&nbsp;&nbsp;&nbsp;&nbsp;[Flask NLP (Port 5000)]<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&darr;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[TF-IDF + Cosine]
+                </div>
+                <p class="text-muted small mb-0">
+                    The browser communicates exclusively with Spring Boot. Spring Boot coordinates database queries and calls the Flask NLP service via HTTP REST client.
+                </p>
+            </div>
+
+            <div class="card border rounded-4 shadow-sm p-4">
+                <h5 class="fw-bold text-dark mb-3">Dataset Provenance</h5>
+                <p class="text-secondary small mb-2">
+                    Target Dataset: <strong>MyScheme India — 4,670+ Government Welfare Schemes</strong>.
+                </p>
+                <p class="text-secondary small mb-3">
+                    Sourced from India's official National e-Governance platform (<code>myscheme.gov.in</code>).
+                </p>
+                <a th:href="@{/statistics}" class="btn btn-outline-primary btn-sm w-100">
+                    <i class="bi bi-bar-chart me-1"></i> View Corpus Statistics
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

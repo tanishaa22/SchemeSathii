@@ -1,0 +1,44 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+*.pkl
+*.joblib
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Environment Variables
+.env
+
+# Maven / Java
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE specific files
+.idea/
+.metadata/
+**/.metadata/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+*.sublime-project
+*.sublime-workspace
+bin/
+
+# OS generated files
+.DS_Store
+Thumbs.db

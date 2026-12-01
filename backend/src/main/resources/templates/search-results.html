@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: header('Search Results')}"></head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!-- Search Results Header & Refinement Bar -->
+<div class="bg-primary bg-gradient text-white py-4 shadow-sm">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <span class="badge bg-warning text-dark px-3 py-1 rounded-pill mb-2">NLP Search Results</span>
+                <h3 class="fw-bold mb-1">
+                    Results for: &ldquo;<span th:text="${query}">query</span>&rdquo;
+                </h3>
+                <p class="mb-0 text-light small" th:if="${preprocessedQuery != null and !preprocessedQuery.isEmpty()}">
+                    <i class="bi bi-funnel me-1"></i> NLP Normalized Query Tokens:
+                    <code class="bg-dark text-warning px-2 py-1 rounded" th:text="${preprocessedQuery}">tokens</code>
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                <div class="badge bg-light text-dark fs-6 px-3 py-2 border shadow-sm">
+                    <span class="fw-bold" th:text="${totalFound}">0</span> Relevant Schemes Found
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Refine Query Bar -->
+<div class="bg-white border-bottom py-3 mb-4 shadow-sm">
+    <div class="container">
+        <form th:action="@{/schemes/search}" method="GET" class="row g-2 align-items-center">
+            <div class="col-md-7">
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" name="q" class="form-control" th:value="${query}" placeholder="Refine search query..." required>
+                </div>
+            </div>
+            <div class="col-md-2 col-6">
+                <select name="topK" class="form-select">
+                    <option value="3" th:selected="${topK == 3}">Top 3</option>
+                    <option value="5" th:selected="${topK == 5}">Top 5</option>
+                    <option value="10" th:selected="${topK == 10}">Top 10</option>
+                    <option value="15" th:selected="${topK == 15}">Top 15</option>
+                </select>
+            </div>
+            <div class="col-md-3 col-6">
+                <button type="submit" class="btn btn-primary w-100 fw-semibold">
+                    <i class="bi bi-arrow-repeat me-1"></i> Update Search
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Main Results Container -->
+<div class="container mb-5">
+    <!-- Notice Banner -->
+    <div class="disclaimer-banner d-flex align-items-center gap-2 mb-4 py-2">
+        <i class="bi bi-info-circle-fill text-warning flex-shrink-0"></i>
+        <span>Results are ranked by Cosine Similarity score against pre-computed TF-IDF vectors. Scores measure linguistic and topical relevance, not formal legal eligibility.</span>
+    </div>
+
+    <!-- Empty Results View -->
+    <div th:if="${results == null or #lists.isEmpty(results)}" class="text-center py-5 bg-white rounded-4 border shadow-sm p-4">
+        <div class="display-1 text-muted mb-3"><i class="bi bi-search"></i></div>
+        <h4 class="fw-bold text-dark mb-2">No Matching Schemes Found</h4>
+        <p class="text-muted mx-auto mb-4" style="max-width: 500px;">
+            We could not find any government schemes in our index with high textual similarity to &ldquo;<strong th:text="${query}"></strong>&rdquo;.
+            Try using broader terms such as <em>&lsquo;scholarship&rsquo;</em>, <em>&lsquo;farmer loan&rsquo;</em>, <em>&lsquo;healthcare&rsquo;</em>, or lowering the similarity threshold.
+        </p>
+        <div class="d-flex justify-content-center gap-2">
+            <a th:href="@{/schemes}" class="btn btn-outline-primary">
+                <i class="bi bi-grid me-1"></i> Browse All Schemes
+            </a>
+            <a th:href="@{/}" class="btn btn-primary">
+                <i class="bi bi-arrow-left me-1"></i> Return Home
+            </a>
+        </div>
+    </div>
+
+    <!-- Results List -->
+    <div th:if="${results != null and !#lists.isEmpty(results)}">
+        <div th:each="scheme, iterStat : ${results}" class="scheme-card">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                    <span class="badge bg-secondary me-1" th:text="'#' + ${iterStat.count}">#1</span>
+                    <span class="tag-category me-1" th:text="${scheme.category}">Category</span>
+                    <span class="tag-state" th:text="${scheme.state}">State</span>
+                </div>
+                <!-- Similarity Score Pill -->
+                <div>
+                    <span class="similarity-badge"
+                          th:classappend="${scheme.similarityScore >= 0.20 ? 'high' : (scheme.similarityScore >= 0.10 ? 'medium' : 'moderate')}">
+                        <i class="bi bi-graph-up-arrow"></i>
+                        <span>Similarity Score:</span>
+                        <strong th:text="${#numbers.formatDecimal(scheme.similarityScore, 1, 4)}">0.3542</strong>
+                        <span class="text-muted small" th:text="'(' + ${#numbers.formatDecimal(scheme.similarityScore * 100, 1, 1)} + '%)'"></span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Title -->
+            <h4 class="mb-2">
+                <a th:href="@{/schemes/{id}(id=${scheme.id})}" class="scheme-title" th:text="${scheme.schemeName}">
+                    Scheme Title
+                </a>
+            </h4>
+
+            <!-- Beneficiary Group -->
+            <div class="mb-3 small text-muted" th:if="${scheme.beneficiaryGroup != null and !scheme.beneficiaryGroup.isEmpty()}">
+                <i class="bi bi-people me-1 text-primary"></i>
+                Target Beneficiaries: <strong class="text-dark" th:text="${scheme.beneficiaryGroup}">Students</strong>
+            </div>
+
+            <!-- Description -->
+            <p class="text-secondary mb-3" th:text="${scheme.description}">
+                Scheme description overview...
+            </p>
+
+            <!-- Benefits Snippet -->
+            <div class="p-3 bg-light rounded-3 mb-3" th:if="${scheme.benefits != null and !scheme.benefits.isEmpty()}">
+                <h6 class="fw-bold text-success mb-1 small">
+                    <i class="bi bi-check-circle-fill me-1"></i> Key Benefits:
+                </h6>
+                <p class="mb-0 text-dark small" th:text="${scheme.benefits}">Benefits overview</p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex flex-wrap align-items-center justify-content-between pt-2 border-top gap-2">
+                <a th:href="@{/schemes/{id}(id=${scheme.id})}" class="btn btn-sm btn-primary">
+                    <i class="bi bi-eye me-1"></i> View Full Scheme Details
+                </a>
+
+                <div th:if="${scheme.officialWebsite != null and !scheme.officialWebsite.isEmpty()}">
+                    <a th:href="${scheme.officialWebsite}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-box-arrow-up-right me-1"></i> Official Portal
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

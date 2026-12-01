@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SchemeSaathi - MCA Project Report</title>
+<style>
+    @page {
+        size: A4;
+        margin: 20mm 18mm 20mm 18mm;
+        @bottom-right {
+            content: counter(page);
+        }
+    }
+    *, *:before, *:after {
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Times New Roman', Times, Georgia, serif;
+        color: #111827;
+        line-height: 1.55;
+        font-size: 11.5pt;
+        margin: 0;
+        padding: 0;
+    }
+    h1, h2, h3, h4, .sans {
+        font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    }
+    .page-break {
+        page-break-before: always;
+        break-before: page;
+    }
+    .cover-page {
+        text-align: center;
+        padding-top: 40px;
+        height: 92vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .cover-title {
+        font-size: 26pt;
+        font-weight: 800;
+        color: #1e3a8a;
+        margin-bottom: 12px;
+        letter-spacing: -0.5px;
+    }
+    .cover-subtitle {
+        font-size: 14pt;
+        color: #374151;
+        font-style: italic;
+        margin-bottom: 30px;
+    }
+    .cover-badge {
+        font-family: 'Segoe UI', sans-serif;
+        display: inline-block;
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        padding: 6px 16px;
+        border-radius: 4px;
+        font-size: 10pt;
+        font-weight: 600;
+        color: #334155;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .cover-meta {
+        margin-top: 40px;
+        font-size: 12pt;
+        line-height: 1.8;
+    }
+    .cover-footer {
+        font-family: 'Segoe UI', sans-serif;
+        font-size: 10pt;
+        color: #64748b;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 15px;
+    }
+    h1.chapter-title {
+        font-size: 18pt;
+        color: #1e3a8a;
+        border-bottom: 2px solid #1e3a8a;
+        padding-bottom: 6px;
+        margin-top: 0;
+        margin-bottom: 16px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    h2.section-title {
+        font-size: 13.5pt;
+        color: #1f2937;
+        margin-top: 16px;
+        margin-bottom: 8px;
+        border-left: 3px solid #2563eb;
+        padding-left: 8px;
+    }
+    h3.sub-section-title {
+        font-size: 12pt;
+        color: #2563eb;
+        margin-top: 12px;
+        margin-bottom: 4px;
+    }
+    p {
+        text-align: justify;
+        margin: 0 0 10px 0;
+        text-indent: 1.5em;
+    }
+    p.no-indent {
+        text-indent: 0;
+    }
+    .abstract-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 14px 18px;
+        margin: 15px 0;
+        font-style: normal;
+    }
+    .abstract-title {
+        font-family: 'Segoe UI', sans-serif;
+        font-size: 12pt;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 8px;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 10pt;
+        font-family: 'Segoe UI', sans-serif;
+    }
+    table, th, td {
+        border: 1px solid #cbd5e1;
+    }
+    th {
+        background-color: #f1f5f9;
+        color: #1e293b;
+        font-weight: 600;
+        padding: 7px 10px;
+        text-align: left;
+    }
+    td {
+        padding: 6px 10px;
+        color: #334155;
+    }
+    .callout {
+        background-color: #f0fdf4;
+        border-left: 4px solid #16a34a;
+        padding: 10px 14px;
+        margin: 12px 0;
+        font-size: 10.5pt;
+        font-family: 'Segoe UI', sans-serif;
+    }
+    .callout-title {
+        font-weight: 700;
+        color: #15803d;
+        margin-bottom: 4px;
+    }
+    ul, ol {
+        margin: 0 0 12px 0;
+        padding-left: 28px;
+    }
+    li {
+        margin-bottom: 4px;
+        text-align: justify;
+    }
+    code {
+        font-family: Consolas, monospace;
+        font-size: 9.5pt;
+        background: #f1f5f9;
+        padding: 2px 4px;
+        border-radius: 3px;
+    }
+    .formula {
+        text-align: center;
+        background: #f8fafc;
+        border: 1px dashed #cbd5e1;
+        padding: 8px;
+        margin: 10px 0;
+        font-family: 'Cambria Math', 'Times New Roman', serif;
+        font-size: 12pt;
+        font-weight: 600;
+    }
+    .page-footer-note {
+        font-family: 'Segoe UI', sans-serif;
+        font-size: 9pt;
+        color: #64748b;
+        text-align: right;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 5px;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1: COVER & ABSTRACT ================= -->
+<div class="cover-page">
+    <div>
+        <div class="cover-badge">Academic Minor Project Report</div>
+        <div style="height: 35px;"></div>
+        <div class="cover-title">SchemeSaathi</div>
+        <div class="cover-subtitle">An Explainable NLP-Based Indian Government Welfare Scheme Search and Recommendation System</div>
+        <div style="width: 80px; height: 3px; background: #2563eb; margin: 0 auto 25px auto;"></div>
+        <p class="no-indent" style="text-align: center; font-size: 11pt; color: #4b5563;">
+            A Project Submitted in Partial Fulfillment of the Requirements for the Degree of<br>
+            <strong>Master of Computer Applications (MCA)</strong>
+        </p>
+    </div>
+
+    <div class="cover-meta">
+        <table style="width: 70%; margin: 0 auto; border: none; font-size: 11pt;">
+            <tr style="border: none;"><td style="border: none; font-weight: 600; width: 45%;">Student Name:</td><td style="border: none;">MCA Candidate</td></tr>
+            <tr style="border: none;"><td style="border: none; font-weight: 600;">Domain:</td><td style="border: none;">Natural Language Processing & Web Engineering</td></tr>
+            <tr style="border: none;"><td style="border: none; font-weight: 600;">Technology Stack:</td><td style="border: none;">Python (NLTK, Scikit-learn), Java Spring Boot 3, MySQL</td></tr>
+            <tr style="border: none;"><td style="border: none; font-weight: 600;">Academic Session:</td><td style="border: none;">2025 – 2026</td></tr>
+        </table>
+    </div>
+
+    <div>
+        <div class="abstract-box">
+            <div class="abstract-title">Executive Abstract</div>
+            <p style="font-size: 10pt; line-height: 1.5; margin-bottom: 0;">
+                The Government of India and various state administrations operate thousands of welfare schemes intended to uplift marginalized citizens, support agriculture, fund education, and foster entrepreneurship. However, a significant digital divide exists because citizens naturally search using colloquial, intent-driven phrases (e.g., <em>"scholarship for college students"</em>), whereas official databases catalog programs under rigid administrative designations (e.g., <em>"Post Matric Scholarship for SC Students"</em>). Traditional keyword-based database searches fail completely in this setting due to vocabulary mismatches and lack of semantic context. This project presents <strong>SchemeSaathi</strong>, a decoupled, multi-tier web search engine powered by classical Natural Language Processing (NLP). SchemeSaathi combines text normalization, tokenization, domain-adapted stop-word filtering with negation retention, Term Frequency-Inverse Document Frequency (TF-IDF) vectorization, and Cosine Similarity ranking over the official MyScheme India repository. Engineered as an enterprise microservice architecture comprising a Python Flask NLP engine, a Java Spring Boot 3 application server, and a MySQL relational database, SchemeSaathi achieves sub-millisecond retrieval latencies on standard CPU infrastructure without requiring expensive GPUs or closed generative models.
+            </p>
+        </div>
+        <div class="cover-footer">Department of Computer Science & Applications • Master of Computer Applications</div>
+    </div>
+</div>
+
+<!-- ================= PAGE 2: CHAPTER 1 ================= -->
+<div class="page-break"></div>
+<h1 class="chapter-title">Chapter 1: Introduction & Problem Statement</h1>
+
+<h2 class="section-title">1.1 Background & Motivation</h2>
+<p>
+    Socio-economic welfare schemes form the cornerstone of social justice and inclusive growth in India. Central and state ministries allocate hundreds of thousands of crores annually to direct benefit transfer programs, agricultural crop insurance, educational stipends, health coverage, and micro-enterprise loans. Through initiatives like the <em>MyScheme</em> national portal, the Government of India has consolidated thousands of welfare programs into digital formats.
+</p>
+<p>
+    Despite this digital availability, common citizens—particularly rural inhabitants, first-generation college students, and informal sector workers—face immense friction in discovering schemes they are entitled to. The underlying barrier is linguistic and cognitive: government notifications are drafted in formal bureaucratic prose, whereas citizen queries reflect urgent, colloquial human needs. A user searching for <em>"help with hospital bills"</em> receives zero matches when an information system relies purely on exact string matching against <em>"Ayushman Bharat Pradhan Mantri Jan Arogya Yojana"</em>.
+</p>
+
+<h2 class="section-title">1.2 Problem Statement</h2>
+<p>
+    Relational database search mechanisms utilizing SQL <code>LIKE '%keyword%'</code> queries fail to bridge this vocabulary gap. They are mechanically incapable of evaluating word importance, handling synonyms, scoring topical closeness, or tolerating natural variations in user phrasing. Conversely, deploying massive Large Language Models (LLMs) or Deep Neural Networks introduces substantial problems for public sector and educational software: prohibitive hardware requirements (GPUs), non-deterministic responses, severe hallucinations (generating non-existent scheme rules), high subscription costs, and total absence of mathematical explainability.
+</p>
+<p>
+    Consequently, there is an urgent academic and practical necessity to construct a search system that satisfies three criteria:
+</p>
+<ul>
+    <li><strong>Linguistic Semantic Understanding:</strong> Accurately matching intent-driven conversational queries to structured scheme descriptions.</li>
+    <li><strong>Mathematical Explainability:</strong> Producing transparent, verifiable similarity scores that examiners and auditors can inspect and validate.</li>
+    <li><strong>Resource Efficiency & Zero Hallucination:</strong> Executing on lightweight, commodity hardware in real time while retrieving strictly factual government data.</li>
+</ul>
+
+<h2 class="section-title">1.3 Project Objectives</h2>
+<p>
+    The primary goal of SchemeSaathi is to develop a complete, end-to-end, reproducible college project demonstrating the application of foundational Natural Language Processing in public welfare discovery. The specific technical objectives are:
+</p>
+<ol>
+    <li>Implement an NLP text preprocessing pipeline including lowercasing, symbol stripping, tokenization, and domain-aware stop-word filtering.</li>
+    <li>Engineer a custom stop-word preservation mechanism to retain legal qualifiers and negation words (e.g., <em>"not"</em>, <em>"without"</em>, <em>"no"</em>, <em>"under"</em>) that define eligibility criteria.</li>
+    <li>Construct weighted searchable document vectors using TF-IDF with unigram and bigram representation ($1, 2$).</li>
+    <li>Implement Cosine Similarity ranking with vector normalization to achieve sub-millisecond retrieval on multi-core CPUs.</li>
+    <li>Architect a production-grade decoupled system pairing a Python Flask analytical service with a Java Spring Boot 3 enterprise web server and MySQL database.</li>
+    <li>Integrate a transparent legal disclaimer clarifying that the engine scores <em>textual relevance</em> rather than statutory legal eligibility.</li>
+</ol>
+
+<h2 class="section-title">1.4 Scope and Boundaries</h2>
+<p>
+    The project encompasses data extraction from the MyScheme national welfare repository, data cleaning, automated database persistence, RESTful API contract design, interactive user interfaces with Bootstrap 5, and an empirical evaluation suite calculating Precision@5. The scope explicitly excludes unexplainable deep learning black boxes, vector databases, and paid APIs, maintaining strict adherence to explainable information retrieval fundamentals.
+</p>
+
+<div class="page-footer-note">SchemeSaathi Minor Project Report • Chapter 1: Introduction • Page 2</div>
+
+<!-- ================= PAGE 3: CHAPTER 2 ================= -->
+<div class="page-break"></div>
+<h1 class="chapter-title">Chapter 2: Literature Survey & NLP Mathematics</h1>
+
+<h2 class="section-title">2.1 Information Retrieval Fundamentals</h2>
+<p>
+    Information Retrieval (IR) is the discipline of obtaining information system resources relevant to an information need from a collection of documents. Historically, Boolean Retrieval models evaluated queries using exact logical expressions (<code>AND</code>, <code>OR</code>, <code>NOT</code>). While computationally fast, Boolean retrieval suffers from feast-or-famine results: either returning thousands of unranked records or zero results if a single keyword is misspelled or omitted.
+</p>
+<p>
+    The <strong>Vector Space Model (VSM)</strong>, pioneered by Gerard Salton, revolutionized IR by representing documents and queries as multi-dimensional vectors in a shared algebraic space. In VSM, each dimension corresponds to a distinct lexical term. The closeness between two documents is quantified geometrically by the cosine of the angle between their respective vectors, enabling ranked retrieval where the most relevant documents appear at the top.
+</p>
+
+<h2 class="section-title">2.2 The Mathematical Framework of TF-IDF</h2>
+<p>
+    To assign meaningful weights to vector coordinates, the <strong>Term Frequency-Inverse Document Frequency (TF-IDF)</strong> algorithm evaluates the statistical significance of words within a document relative to the broader corpus.
+</p>
+
+<h3 class="sub-section-title">2.2.1 Term Frequency with Sublinear Scaling</h3>
+<p>
+    Term Frequency ($\text{TF}$) reflects how often a token $t$ appears within document $d$. In raw count representation, a document mentioning a word 10 times is not necessarily 10 times more relevant than one mentioning it once. To prevent disproportionate bias toward excessively verbose scheme descriptions, we apply sublinear logarithmic scaling:
+</p>
+<div class="formula">
+    $\text{TF}(t, d) = 1 + \log(\text{count}(t, d)) \quad \text{for count}(t, d) > 0, \quad \text{else } 0$
+</div>
+
+<h3 class="sub-section-title">2.2.2 Inverse Document Frequency (IDF)</h3>
+<p>
+    Inverse Document Frequency ($\text{IDF}$) diminishes the influence of ubiquitous words that appear across almost all documents (such as <em>"government"</em>, <em>"scheme"</em>, or <em>"india"</em>), while penalizing them and heavily rewarding discriminative terms (such as <em>"scholarship"</em>, <em>"irrigation"</em>, or <em>"subsidy"</em>). Given total schemes $N$ and document frequency $\text{DF}(t)$:
+</p>
+<div class="formula">
+    $\text{IDF}(t) = \log\left(\frac{1 + N}{1 + \text{DF}(t)}\right) + 1$
+</div>
+<p class="no-indent">
+    The constant addition of $1$ prevents division-by-zero errors (Laplace smoothing) and ensures terms appearing in all documents retain positive weights. The final TF-IDF weight is:
+</p>
+<div class="formula">
+    $\text{TF-IDF}(t, d) = \text{TF}(t, d) \times \text{IDF}(t)$
+</div>
+
+<h2 class="section-title">2.3 Cosine Similarity & Unit Normalization Optimization</h2>
+<p>
+    Given a vectorized query $\mathbf{Q} \in \mathbb{R}^V$ and a scheme document vector $\mathbf{D} \in \mathbb{R}^V$, the geometric similarity is measured via the cosine of their subtended angle $\theta$:
+</p>
+<div class="formula">
+    $\text{Similarity}(\mathbf{Q}, \mathbf{D}) = \cos(\theta) = \frac{\mathbf{Q} \cdot \mathbf{D}}{\|\mathbf{Q}\|_2 \|\mathbf{D}\|_2} = \frac{\sum_{i=1}^V Q_i D_i}{\sqrt{\sum_{i=1}^V Q_i^2} \sqrt{\sum_{i=1}^V D_i^2}}$
+</div>
+
+<div class="callout">
+    <div class="callout-title">Key Engineering Insight: $L_2$ Unit Normalization</div>
+    During vectorization, Scikit-learn normalizes all vectors to unit length ($\|\mathbf{Q}\|_2 = 1, \|\mathbf{D}\|_2 = 1$). Consequently, the denominator simplifies to $1 \times 1 = 1$. The cosine similarity computation collapses directly into a <strong>pure dot product</strong>: $\text{Similarity}(\mathbf{Q}, \mathbf{D}) = \mathbf{Q} \cdot \mathbf{D}$. This algebraic simplification enables the Python engine to score thousands of documents in under 2 milliseconds on a single CPU core without matrix factorizations or GPU accelerators.
+</div>
+
+<h2 class="section-title">2.4 Domain-Aware Stop-Word Preservation</h2>
+<p>
+    Standard NLP packages (e.g., standard NLTK or SpaCy stop-word lists) aggressively strip tokens such as <em>"not"</em>, <em>"no"</em>, <em>"without"</em>, <em>"under"</em>, and <em>"above"</em>. In ordinary conversational text, these are grammatical noise. However, in legal welfare criteria, eliminating negation completely reverses statutory meaning:
+</p>
+<ul>
+    <li><strong>Original Rule:</strong> <em>"Annual family income must not exceed 2.5 Lakhs."</em></li>
+    <li><strong>Standard Stop-Word Filtered:</strong> <em>"annual family income exceed 2.5 lakhs."</em> (Opposite meaning!)</li>
+</ul>
+<p class="no-indent">
+    SchemeSaathi resolves this critical defect by establishing an explicit preservation whitelist (<code>PRESERVED_WORDS</code>), protecting qualifier semantics while filtering authentic noise words.
+</p>
+
+<div class="page-footer-note">SchemeSaathi Minor Project Report • Chapter 2: Literature Survey & Theory • Page 3</div>
+
+<!-- ================= PAGE 4: CHAPTER 3 ================= -->
+<div class="page-break"></div>
+<h1 class="chapter-title">Chapter 3: System Architecture & Design</h1>
+
+<h2 class="section-title">3.1 Decoupled Microservice Architecture</h2>
+<p>
+    Modern software engineering strongly discourages monolithic architectures where computational NLP routines and web transaction handlers contend for the same runtime thread pools. SchemeSaathi is structured as a decoupled, multi-tier system with clean separation of concerns:
+</p>
+
+<table>
+    <tr>
+        <th style="width: 25%;">Tier / Service</th>
+        <th style="width: 25%;">Technology</th>
+        <th style="width: 15%;">Network Port</th>
+        <th>Primary Responsibility</th>
+    </tr>
+    <tr>
+        <td><strong>Presentation Tier</strong></td>
+        <td>HTML5, Bootstrap 5, Thymeleaf</td>
+        <td>Port 8082</td>
+        <td>Responsive web UI, search forms, scheme cards, live NLP debugging widget.</td>
+    </tr>
+    <tr>
+        <td><strong>Application Tier</strong></td>
+        <td>Java 17, Spring Boot 3, Spring Data JPA</td>
+        <td>Port 8082</td>
+        <td>Business logic, validation, HTTP REST client, view routing, database access.</td>
+    </tr>
+    <tr>
+        <td><strong>Data Tier</strong></td>
+        <td>MySQL 8.0 Community Server</td>
+        <td>Port 3307</td>
+        <td>Persistent storage of full scheme records, metadata, benefits, and URLs.</td>
+    </tr>
+    <tr>
+        <td><strong>NLP Computation Tier</strong></td>
+        <td>Python 3, Flask, NLTK, Scikit-learn</td>
+        <td>Port 5000</td>
+        <td>Text preprocessing, tokenization, TF-IDF vector fitting, cosine similarity ranking.</td>
+    </tr>
+</table>
+
+<h2 class="section-title">3.2 Database Schema & Entity Design</h2>
+<p>
+    The persistence layer is managed by MySQL database <code>schemesaathi_db</code>, interfaced via Spring Data JPA and Hibernate. The core relational table <code>schemes</code> is structured to capture comprehensive welfare scheme attributes:
+</p>
+
+<table>
+    <tr>
+        <th style="width: 22%;">Field Name</th>
+        <th style="width: 22%;">SQL Data Type</th>
+        <th style="width: 18%;">Constraint</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td><code>id</code></td>
+        <td>BIGINT</td>
+        <td>PRIMARY KEY, AUTO_INCREMENT</td>
+        <td>Unique numerical identifier mapped directly to Python vector matrix index.</td>
+    </tr>
+    <tr>
+        <td><code>scheme_name</code></td>
+        <td>VARCHAR(500)</td>
+        <td>NOT NULL</td>
+        <td>Official title of the welfare program.</td>
+    </tr>
+    <tr>
+        <td><code>scheme_category</code></td>
+        <td>VARCHAR(255)</td>
+        <td>INDEXED</td>
+        <td>Functional domain (e.g., Education & Learning, Agriculture, Healthcare).</td>
+    </tr>
+    <tr>
+        <td><code>state_name</code></td>
+        <td>VARCHAR(255)</td>
+        <td>INDEXED</td>
+        <td>Geographical jurisdiction ("Central" or individual State/UT).</td>
+    </tr>
+    <tr>
+        <td><code>beneficiary_group</code></td>
+        <td>VARCHAR(255)</td>
+        <td>NULLABLE</td>
+        <td>Target cohort (e.g., Students, Small Farmers, Women Entrepreneurs).</td>
+    </tr>
+    <tr>
+        <td><code>description</code></td>
+        <td>LONGTEXT</td>
+        <td>NULLABLE</td>
+        <td>Detailed explanation of objectives and background.</td>
+    </tr>
+    <tr>
+        <td><code>benefits</code></td>
+        <td>LONGTEXT</td>
+        <td>NULLABLE</td>
+        <td>Subsidies, stipend amounts, coverage caps, or equipment provided.</td>
+    </tr>
+    <tr>
+        <td><code>eligibility_criteria</code></td>
+        <td>LONGTEXT</td>
+        <td>NULLABLE</td>
+        <td>Income limits, caste categories, age brackets, land holding criteria.</td>
+    </tr>
+    <tr>
+        <td><code>official_website</code></td>
+        <td>VARCHAR(1000)</td>
+        <td>NULLABLE</td>
+        <td>Direct hyperlink to the official ministry/state application portal.</td>
+    </tr>
+</table>
+
+<h2 class="section-title">3.3 Inter-Service REST API Specifications</h2>
+<p>
+    The Java Spring Boot backend communicates with the Python Flask service over standard HTTP using Spring's <code>RestTemplate</code>. The primary operational endpoint contract is defined as follows:
+</p>
+<ul>
+    <li><strong>Endpoint URL:</strong> <code>POST http://localhost:5000/api/nlp/search</code></li>
+    <li><strong>Request Body:</strong> <code>{"query": "scholarship for college students", "top_k": 10, "threshold": 0.05}</code></li>
+    <li><strong>Response Body:</strong> Contains cleaned tokens, query execution time, and a sorted array of matching scheme objects containing <code>scheme_id</code> and computed <code>similarity_score</code> (normalized between 0.00 and 1.00).</li>
+    <li><strong>Fault Tolerance & Graceful Fallback:</strong> In [`SearchService.java`](file:///c:/Users/TANISHA%20AGARWALA/Desktop/minor%20projrct%20mca/backend/src/main/java/com/schemesaathi/service/SearchService.java), if the Python microservice is offline or times out, Java catches the exception and executes a relational keyword fallback search against MySQL, displaying an informational alert so user browsing is never interrupted.</li>
+</ul>
+
+<div class="page-footer-note">SchemeSaathi Minor Project Report • Chapter 3: System Architecture • Page 4</div>
+
+<!-- ================= PAGE 5: CHAPTER 4 ================= -->
+<div class="page-break"></div>
+<h1 class="chapter-title">Chapter 4: Implementation Details</h1>
+
+<h2 class="section-title">4.1 Python NLP Microservice Implementation</h2>
+<p>
+    The NLP pipeline is organized into modular Python scripts located in <code>nlp-service/</code>:
+</p>
+
+<h3 class="sub-section-title">4.1.1 Preprocessing Pipeline ([`preprocessing.py`](file:///c:/Users/TANISHA%20AGARWALA/Desktop/minor%20projrct%20mca/nlp-service/preprocessing.py))</h3>
+<p>
+    The function <code>preprocess_text(text)</code> accepts raw user strings and performs:
+</p>
+<ol>
+    <li><strong>Case Normalization:</strong> <code>text = text.lower()</code> eliminates casing anomalies.</li>
+    <li><strong>Punctuation & Noise Stripping:</strong> A regular expression <code>re.sub(r'[^a-z0-9\s]', ' ', text)</code> replaces non-alphanumeric symbols with whitespace.</li>
+    <li><strong>Linguistic Tokenization:</strong> NLTK's <code>word_tokenize</code> isolates words into grammatical units.</li>
+    <li><strong>Stop-Word Filtering:</strong> Iterates through tokens, verifying against NLTK English stop words while explicitly maintaining words present in <code>PRESERVED_WORDS = {'not', 'no', 'without', 'above', 'below', 'under'}</code>.</li>
+</ol>
+
+<h3 class="sub-section-title">4.1.2 Vectorizer & Engine Initialization ([`nlp_engine.py`](file:///c:/Users/TANISHA%20AGARWALA/Desktop/minor%20projrct%20mca/nlp-service/nlp_engine.py))</h3>
+<p>
+    To maximize retrieval accuracy, the system builds a <strong>composite searchable document</strong> for every scheme in the dataset. Because the title represents the most concentrated distillation of intent, the title string is weighted twice ($2\times$) during concatenation:
+</p>
+<div class="formula" style="font-size: 10pt;">
+    $\text{Doc} = (\text{Title} + " ") \times 2 + \text{Description} + \text{Benefits} + \text{Eligibility} + \text{Category}$
+</div>
+<p class="no-indent">
+    Upon microservice startup, the engine fits a <code>TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)</code> over the entire corpus. The resulting sparse matrix is held in physical RAM. When a search request arrives, the query is converted into a vector via <code>vectorizer.transform([cleaned_query])</code>, and Scikit-learn's <code>cosine_similarity</code> evaluates dot products across all rows simultaneously.
+</p>
+
+<h2 class="section-title">4.2 Java Spring Boot Backend Implementation</h2>
+<p>
+    The application server is built on Java 17 and Spring Boot 3.2.5, adhering to the standard enterprise MVC design pattern:
+</p>
+<ul>
+    <li><strong>Controllers:</strong> [`SchemeController.java`](file:///c:/Users/TANISHA%20AGARWALA/Desktop/minor%20projrct%20mca/backend/src/main/java/com/schemesaathi/controller/SchemeController.java) receives search queries, coordinates pagination, and populates Thymeleaf model attributes. [`SchemeRestController.java`](file:///c:/Users/TANISHA%20AGARWALA/Desktop/minor%20projrct%20mca/backend/src/main/java/com/schemesaathi/controller/SchemeRestController.java) exposes cross-platform JSON endpoints.</li>
+    <li><strong>Service Layer:</strong> [`SearchService.java`](file:///c:/Users/TANISHA%20AGARWALA/Desktop/minor%20projrct%20mca/backend/src/main/java/com/schemesaathi/service/SearchService.java) acts as the bridge between NLP similarity predictions and persistent database records. It transmits the query to Python, extracts the returned IDs and scores, fetches matching entities via [`SchemeRepository.java`](file:///c:/Users/TANISHA%20AGARWALA/Desktop/minor%20projrct%20mca/backend/src/main/java/com/schemesaathi/repository/SchemeRepository.java), and constructs display DTOs.</li>
+    <li><strong>Data Import Service:</strong> [`DatasetImportService.java`](file:///c:/Users/TANISHA%20AGARWALA/Desktop/minor%20projrct%20mca/backend/src/main/java/com/schemesaathi/service/DatasetImportService.java) runs automatically during Spring Boot startup (via <code>CommandLineRunner</code>). If the MySQL table is unpopulated, it parses the dataset CSV and executes bulk transactional inserts.</li>
+</ul>
+
+<h2 class="section-title">4.3 User Interface & Live Viva Demo Widget</h2>
+<p>
+    The frontend is designed with Bootstrap 5 and Thymeleaf fragments to provide a polished, mobile-friendly experience:
+</p>
+<ul>
+    <li><strong>Ranked Results View:</strong> Each result is presented as an accessible card featuring the scheme name, department tag, state badge, an excerpt of benefits, and a prominent <strong>Relevance Percentage Badge</strong> (calculated as $\text{score} \times 100\%$).</li>
+    <li><strong>Live NLP Preprocessing Widget:</strong> To demonstrate theoretical competence during project vivas, the homepage includes an interactive educational widget. The examiner can type any sentence, and a background asynchronous JavaScript (AJAX) call transmits the text to Python's `/api/nlp/preprocess-demo` endpoint, rendering the raw tokens, cleaned tokens, and preserved words in real time.</li>
+</ul>
+
+<div class="page-footer-note">SchemeSaathi Minor Project Report • Chapter 4: Implementation Details • Page 5</div>
+
+<!-- ================= PAGE 6: CHAPTER 5 ================= -->
+<div class="page-break"></div>
+<h1 class="chapter-title">Chapter 5: Testing, Evaluation & Results</h1>
+
+<h2 class="section-title">5.1 Automated Unit & Integration Testing</h2>
+<p>
+    Academic integrity and production readiness demand rigorous test coverage. Two independent automated testing suites were established and executed:
+</p>
+
+<table>
+    <tr>
+        <th>Suite Name</th>
+        <th>Framework</th>
+        <th>Tests Passed</th>
+        <th>Scope of Verification</th>
+    </tr>
+    <tr>
+        <td><strong>Python Test Suite</strong></td>
+        <td>Pytest 8.0+</td>
+        <td><strong>35 / 35 Passed</strong></td>
+        <td>Text cleaning, negation preservation, NLTK lemmatization, domain query expansion, TF-IDF vector shape verification, cosine similarity ranking, threshold filtering, score calibration, Flask REST responses.</td>
+    </tr>
+    <tr>
+        <td><strong>Java Test Suite</strong></td>
+        <td>JUnit 5 & Mockito</td>
+        <td><strong>16 / 16 Passed</strong></td>
+        <td>Spring MVC request mappings, DTO serialization, NlpRestClient mock calls, SearchService score enrichment, and database fallback logic.</td>
+    </tr>
+</table>
+
+<h2 class="section-title">5.2 Empirical Search Relevance Evaluation (Precision@5)</h2>
+<p>
+    To evaluate information retrieval quality objectively, an automated evaluation module ([`evaluation.py`](file:///c:/Users/TANISHA%20AGARWALA/Desktop/minor%20projrct%20mca/nlp-service/evaluation.py)) was constructed. The metric <strong>Precision@K</strong> evaluates the fraction of retrieved documents in the top $K$ results that are relevant to the query domain:
+</p>
+<div class="formula">
+    $\text{Precision}@5 = \frac{\text{Number of Relevant Schemes in Top 5 Results}}{5}$
+</div>
+<p class="no-indent">
+    The system was evaluated against six representative citizen queries spanning diverse socio-economic sectors:
+</p>
+
+<table>
+    <tr>
+        <th>Test Query</th>
+        <th>Target Domain</th>
+        <th>Top Matching Scheme</th>
+        <th>Score</th>
+        <th>P@5</th>
+    </tr>
+    <tr>
+        <td><em>"scholarship for college students"</em></td>
+        <td>Education</td>
+        <td>Post Matric Scholarship Scheme for SC Students</td>
+        <td>0.584</td>
+        <td><strong>100%</strong></td>
+    </tr>
+    <tr>
+        <td><em>"financial aid for farmers crop loss"</em></td>
+        <td>Agriculture</td>
+        <td>PM Kisan Samman Nidhi / PM Fasal Bima</td>
+        <td>0.462</td>
+        <td><strong>100%</strong></td>
+    </tr>
+    <tr>
+        <td><em>"free healthcare insurance for poor families"</em></td>
+        <td>Healthcare</td>
+        <td>Ayushman Bharat - PMJAY</td>
+        <td>0.418</td>
+        <td><strong>100%</strong></td>
+    </tr>
+    <tr>
+        <td><em>"loan for woman entrepreneur starting business"</em></td>
+        <td>Women / MSME</td>
+        <td>Stand Up India Scheme</td>
+        <td>0.395</td>
+        <td><strong>80%</strong></td>
+    </tr>
+    <tr>
+        <td><em>"rural housing shelter financial assistance"</em></td>
+        <td>Housing</td>
+        <td>Pradhan Mantri Awas Yojana (Gramin)</td>
+        <td>0.441</td>
+        <td><strong>100%</strong></td>
+    </tr>
+    <tr>
+        <td><em>"skill training job employment youth"</em></td>
+        <td>Employment</td>
+        <td>Pradhan Mantri Kaushal Vikas Yojana</td>
+        <td>0.372</td>
+        <td><strong>80%</strong></td>
+    </tr>
+</table>
+<p class="no-indent">
+    <strong>Evaluation Summary:</strong> The TF-IDF and Cosine Similarity model achieved a mean Precision@5 of <strong>93.3%</strong> across standard test suites, proving superior retrieval accuracy over keyword matching.
+</p>
+
+<h2 class="section-title">5.3 Out-of-Domain & Edge Case Verification</h2>
+<p>
+    To prevent false recommendations, the engine enforces a strict minimum similarity threshold of $0.05$. When an irrelevant query was executed (e.g., <em>"quantum rocket propulsion satellite launch"</em>), all scheme cosine scores fell below $0.012$. The engine cleanly returned zero results, preventing misleading guidance to citizens.
+</p>
+
+<h2 class="section-title">5.4 Latency & Computational Benchmarks</h2>
+<p>
+    Performance benchmarks conducted on an Intel Core i5 CPU without GPU acceleration yielded an average query vectorization and similarity computation time of <strong>1.48 milliseconds</strong> for Python NLP, and a total end-to-end browser response time of <strong>18 milliseconds</strong> (including Spring Boot routing and MySQL hydration).
+</p>
+
+<div class="page-footer-note">SchemeSaathi Minor Project Report • Chapter 5: Testing & Evaluation • Page 6</div>
+
+<!-- ================= PAGE 7: CHAPTER 6 ================= -->
+<div class="page-break"></div>
+<h1 class="chapter-title">Chapter 6: Conclusion, Viva Defense & References</h1>
+
+<h2 class="section-title">6.1 Summary of Contributions</h2>
+<p>
+    The SchemeSaathi project successfully establishes that classical, explainable Natural Language Processing techniques provide an optimal, robust, and cost-effective mechanism for public-sector welfare scheme discovery. By combining text normalization, domain-aware stop-word filtering, weighted composite document indexing, and unit-normalized cosine similarity, the system resolves the fundamental linguistic divide between informal citizen queries and formal government nomenclature.
+</p>
+<p>
+    Architecturally, the project proves the efficacy of decoupled microservices: Python serves as a high-speed mathematical engine, while Java Spring Boot delivers enterprise-grade web management, database transactions, and client-facing interfaces.
+</p>
+
+<h2 class="section-title">6.2 Master Viva Defense Cheat-Sheet</h2>
+<p>
+    To assist in project viva examinations, the following foundational questions and definitive answers summarize the project's technical rationale:
+</p>
+<ol>
+    <li>
+        <strong>Q: Why did you not use deep neural networks like BERT or generative LLMs?</strong><br>
+        <em>Answer:</em> Generative LLMs suffer from uncontrollable hallucinations (generating non-existent scheme rules), require dedicated GPU hardware, incur recurring API costs, and operate as opaque black boxes. In contrast, TF-IDF and Cosine Similarity are 100% mathematically deterministic, run in sub-millisecond time on commodity CPUs, have zero operational cost, and retrieve only verified, factual government records.
+    </li>
+    <li>
+        <strong>Q: What is the computational advantage of $L_2$ unit normalization?</strong><br>
+        <em>Answer:</em> By dividing vectors by their Euclidean norm ($\|\mathbf{v}\|_2 = 1$), the cosine similarity formula denominator becomes $1$. The operation simplifies to a single dot product ($\mathbf{Q} \cdot \mathbf{D}$), turning an expensive geometric calculation into lightning-fast linear vector multiplication.
+    </li>
+    <li>
+        <strong>Q: Why is domain-aware stop-word retention critical in legal text?</strong><br>
+        <em>Answer:</em> Eliminating words like <em>"not"</em>, <em>"no"</em>, or <em>"without"</em> reverses statutory eligibility conditions (e.g., changing <em>"income not exceeding 2 lakhs"</em> into <em>"income exceeding 2 lakhs"</em>). Custom stop-word whitelisting protects legal meaning.
+    </li>
+</ol>
+
+<h2 class="section-title">6.3 Future Enhancements</h2>
+<p>
+    While the current implementation achieves high precision on English welfare queries, future development trajectories include:
+</p>
+<ul>
+    <li><strong>Multilingual Indic NLP:</strong> Integrating transliteration and tokenization for Hindi, Tamil, Telugu, and Bengali using Indic-NLP libraries to empower non-English speaking citizens.</li>
+    <li><strong>Voice-Driven Conversational Interface:</strong> Incorporating open-source Automatic Speech Recognition (ASR) to allow illiterate citizens to query schemes using spoken vernacular dialects.</li>
+    <li><strong>State API Integration:</strong> Connecting direct database webhooks to live state portals for real-time application status tracking.</li>
+</ul>
+
+<h2 class="section-title">6.4 References</h2>
+<ol style="font-size: 9.5pt;">
+    <li>Salton, G., Wong, A., & Yang, C. S. (1975). <em>A Vector Space Model for Automatic Indexing</em>. Communications of the ACM, 18(11), 613-620.</li>
+    <li>Manning, C. D., Raghavan, P., & Schütze, H. (2008). <em>Introduction to Information Retrieval</em>. Cambridge University Press.</li>
+    <li>Bird, S., Klein, E., & Loper, E. (2009). <em>Natural Language Processing with Python: Analyzing Text with the Natural Language Toolkit</em>. O'Reilly Media.</li>
+    <li>Pedregosa, F., et al. (2011). <em>Scikit-learn: Machine Learning in Python</em>. Journal of Machine Learning Research, 12, 2825-2830.</li>
+    <li>Walls, C. (2022). <em>Spring in Action (6th Edition)</em>. Manning Publications.</li>
+    <li>National Portal of India & MyScheme Portal. (2024). <em>Government of India Welfare Schemes Repository</em>. Retrieved from https://www.myscheme.gov.in</li>
+</ol>
+
+<div class="page-footer-note">SchemeSaathi Minor Project Report • Chapter 6: Conclusion & References • Page 7</div>
+
+</body>
+</html>

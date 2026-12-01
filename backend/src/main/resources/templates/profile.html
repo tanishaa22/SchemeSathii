@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/header :: header-meta('Citizen Profile - SchemeSaathi')}"></th:block>
+    <style>
+        .profile-header-card {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+        }
+        .attr-pill {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            display: inline-block;
+        }
+        .scheme-rec-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.2s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .scheme-rec-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            border-color: #93c5fd;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container my-4">
+
+    <!-- Profile Summary Banner -->
+    <div class="profile-header-card mb-5 shadow-sm">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="bg-white bg-opacity-20 rounded-circle p-3 text-white fs-1 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                    <i class="bi bi-person-badge"></i>
+                </div>
+                <div>
+                    <h2 class="fw-bold mb-1" th:text="${user.fullName}">Priya Sharma</h2>
+                    <p class="mb-2 text-white-50 small">
+                        <i class="bi bi-envelope me-1"></i> <span th:text="${user.email}">user@example.com</span>
+                        <span th:if="${user.mobileNumber != null and !user.mobileNumber.isEmpty()}" class="ms-2">
+                            • <i class="bi bi-phone me-1"></i> +91 <span th:text="${user.mobileNumber}">9876543210</span>
+                        </span>
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="attr-pill" th:if="${user.occupation != null}">
+                            <i class="bi bi-briefcase me-1"></i> <span th:text="${user.occupation}">Student</span>
+                        </span>
+                        <span class="attr-pill" th:if="${user.state != null}">
+                            <i class="bi bi-geo-alt me-1"></i> <span th:text="${user.state}">Karnataka</span>
+                        </span>
+                        <span class="attr-pill" th:if="${user.residenceType != null}">
+                            <i class="bi bi-house me-1"></i> <span th:text="${user.residenceType}">Urban</span>
+                        </span>
+                        <span class="attr-pill" th:if="${user.ageGroup != null}">
+                            <i class="bi bi-calendar3 me-1"></i> <span th:text="${user.ageGroup}">18-25</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Actions -->
+            <div class="d-flex flex-column gap-2">
+                <a th:href="@{/schemes}" class="btn btn-light btn-sm fw-semibold">
+                    <i class="bi bi-search me-1"></i> Explore All Schemes
+                </a>
+                <a th:href="@{/logout}" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-box-arrow-right me-1"></i> Logout
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Personalized Schemes Section -->
+    <div class="mb-4">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <div>
+                <h4 class="fw-bold text-dark mb-1">
+                    <i class="bi bi-stars text-warning me-1"></i> Personalized Recommendations for You
+                </h4>
+                <p class="text-muted small mb-0">
+                    Schemes curated automatically based on your occupation (<strong class="text-dark" th:text="${user.occupation}">Student</strong>), location, and selected categories.
+                </p>
+            </div>
+            <span class="badge bg-primary bg-opacity-10 text-primary py-2 px-3 rounded-pill fw-semibold small">
+                <i class="bi bi-check2-circle me-1"></i> Profile Matched
+            </span>
+        </div>
+
+        <!-- Recommendations Grid -->
+        <div class="row g-3" th:if="${recommendations != null and !#lists.isEmpty(recommendations)}">
+            <div class="col-md-6 col-lg-4" th:each="rec : ${recommendations}">
+                <div class="scheme-rec-card">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle" th:text="${rec.category}">Category</span>
+                            <span class="badge bg-secondary-subtle text-secondary" th:text="${rec.state}">Central</span>
+                        </div>
+                        <h6 class="fw-bold text-dark mb-2">
+                            <a th:href="@{/schemes/{id}(id=${rec.id})}" class="text-decoration-none text-dark hover-primary" th:text="${rec.schemeName}">Scheme Title</a>
+                        </h6>
+                        <p class="text-muted small mb-3" style="font-size: 12px; line-height: 1.4;" th:text="${#strings.abbreviate(rec.description, 130)}">
+                            Description snippet...
+                        </p>
+                    </div>
+                    <div>
+                        <div class="p-2 bg-light rounded-2 small text-dark mb-3" style="font-size: 11px;" th:if="${rec.benefits != null}">
+                            <i class="bi bi-check-circle-fill text-success me-1"></i> <span th:text="${#strings.abbreviate(rec.benefits, 90)}">Benefits</span>
+                        </div>
+                        <a th:href="@{/schemes/{id}(id=${rec.id})}" class="btn btn-outline-primary btn-sm w-100 fw-semibold">
+                            View Details <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${recommendations == null or #lists.isEmpty(recommendations)}" class="text-center py-5 bg-white rounded-3 border">
+            <p class="text-muted">No specific scheme matches found for your current profile. Try browsing all schemes!</p>
+            <a th:href="@{/schemes}" class="btn btn-primary btn-sm">Browse Schemes</a>
+        </div>
+    </div>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

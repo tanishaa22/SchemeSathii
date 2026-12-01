@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: header('Corpus & NLP Statistics')}"></head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="bg-primary bg-gradient text-white py-4 shadow-sm">
+    <div class="container">
+        <h2 class="fw-bold mb-1">Corpus & NLP Index Statistics</h2>
+        <p class="text-light small mb-0">Dynamic metrics calculated from the active government schemes corpus and TF-IDF search index</p>
+    </div>
+</div>
+
+<div class="container my-5">
+    <!-- Top Summary Stat Boxes -->
+    <div class="row g-3 mb-4">
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-box">
+                <i class="bi bi-database text-primary fs-2 mb-2"></i>
+                <div class="stat-number" th:text="${database_schemes_count}">0</div>
+                <div class="stat-label">Schemes in MySQL Database</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-box">
+                <i class="bi bi-spellcheck text-success fs-2 mb-2"></i>
+                <div class="stat-number" th:text="${nlp_vocabulary_size}">0</div>
+                <div class="stat-label">TF-IDF Vocabulary Size (N-grams)</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-box">
+                <i class="bi bi-tags text-warning fs-2 mb-2"></i>
+                <div class="stat-number" th:text="${total_categories}">0</div>
+                <div class="stat-label">Welfare Categories</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-box">
+                <i class="bi bi-geo-alt text-info fs-2 mb-2"></i>
+                <div class="stat-number" th:text="${total_states}">0</div>
+                <div class="stat-label">State / Central Jurisdictions</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Dataset Information Card -->
+    <div class="card border rounded-4 shadow-sm p-4 mb-4">
+        <h5 class="fw-bold text-dark mb-3">
+            <i class="bi bi-file-earmark-spreadsheet text-primary me-2"></i>Active Dataset Source
+        </h5>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <p class="mb-2 text-muted small">Dataset Status:</p>
+                <div th:if="${is_real_kaggle_dataset}">
+                    <span class="badge bg-success fs-6 py-2 px-3">
+                        <i class="bi bi-check-circle me-1"></i> Full Kaggle Dataset Loaded (4,670+ Schemes)
+                    </span>
+                </div>
+                <div th:unless="${is_real_kaggle_dataset}">
+                    <span class="badge bg-primary fs-6 py-2 px-3">
+                        <i class="bi bi-check2-circle me-1"></i> Verified Seed Government Welfare Dataset
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <p class="mb-2 text-muted small">File Location:</p>
+                <code class="text-break bg-light p-2 rounded d-block" th:text="${dataset_file}">path/to/dataset</code>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Category Distribution Table -->
+        <div class="col-lg-6">
+            <div class="card border rounded-4 shadow-sm p-4 h-100">
+                <h5 class="fw-bold text-dark mb-3">
+                    <i class="bi bi-pie-chart text-primary me-2"></i>Category Breakdown
+                </h5>
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Category / Sector</th>
+                                <th class="text-end">Schemes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="entry : ${category_distribution}">
+                                <td th:text="${entry.key}">Category Name</td>
+                                <td class="text-end fw-bold text-primary" th:text="${entry.value}">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- State Distribution Table -->
+        <div class="col-lg-6">
+            <div class="card border rounded-4 shadow-sm p-4 h-100">
+                <h5 class="fw-bold text-dark mb-3">
+                    <i class="bi bi-geo text-success me-2"></i>State / Central Jurisdiction Breakdown
+                </h5>
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm">
+                        <thead class="table-light">
+                            <tr>
+                                <th>State / Level</th>
+                                <th class="text-end">Schemes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="entry : ${state_distribution}">
+                                <td th:text="${entry.key}">State Name</td>
+                                <td class="text-end fw-bold text-success" th:text="${entry.value}">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sample TF-IDF Features -->
+    <div class="card border rounded-4 shadow-sm p-4 mt-4" th:if="${sample_vocabulary_terms != null and !sample_vocabulary_terms.isEmpty()}">
+        <h5 class="fw-bold text-dark mb-2">
+            <i class="bi bi-braces text-warning me-2"></i>Sample Vocabulary N-Grams
+        </h5>
+        <p class="text-muted small mb-3">Sample terms learned by Scikit-learn's TfidfVectorizer during corpus indexing:</p>
+        <div class="d-flex flex-wrap gap-1">
+            <span th:each="term : ${sample_vocabulary_terms}" class="badge bg-light text-dark border font-monospace" th:text="${term}">term</span>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="footer">
+    <footer>
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-5 col-md-6">
+                    <h5 class="text-white fw-bold mb-3">
+                        <i class="bi bi-bank2 text-warning me-2"></i>SchemeSaathi
+                    </h5>
+                    <p class="text-secondary small mb-3">
+                        An NLP-Powered Indian Government Welfare Scheme Search and Recommendation System.
+                        Developed as an MCA Minor College Project demonstrating genuine Natural Language
+                        Processing concepts: Text Preprocessing, NLTK Tokenization, Stop-word Filtering,
+                        TF-IDF Vectorization, and Cosine Similarity.
+                    </p>
+                    <div class="text-secondary small">
+                        <span>Dataset: <strong>MyScheme India Portal (myscheme.gov.in)</strong></span>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-white fw-semibold mb-3">Quick Navigation</h6>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-2"><a th:href="@{/}"><i class="bi bi-chevron-right me-1 small"></i> Home Search</a></li>
+                        <li class="mb-2"><a th:href="@{/schemes}"><i class="bi bi-chevron-right me-1 small"></i> Browse All Schemes</a></li>
+                        <li class="mb-2"><a th:href="@{/statistics}"><i class="bi bi-chevron-right me-1 small"></i> Corpus Statistics</a></li>
+                        <li class="mb-2"><a th:href="@{/about}"><i class="bi bi-chevron-right me-1 small"></i> NLP Methodology</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-12">
+                    <h6 class="text-white fw-semibold mb-3">Technology Stack</h6>
+                    <div class="d-flex flex-wrap gap-1 mb-3">
+                        <span class="badge bg-secondary">Python 3</span>
+                        <span class="badge bg-secondary">NLTK</span>
+                        <span class="badge bg-secondary">Scikit-learn</span>
+                        <span class="badge bg-secondary">TF-IDF</span>
+                        <span class="badge bg-secondary">Cosine Similarity</span>
+                        <span class="badge bg-secondary">Flask REST API</span>
+                        <span class="badge bg-primary">Java 17</span>
+                        <span class="badge bg-primary">Spring Boot 3</span>
+                        <span class="badge bg-primary">Spring Data JPA</span>
+                        <span class="badge bg-info text-dark">MySQL</span>
+                        <span class="badge bg-success">Thymeleaf</span>
+                        <span class="badge bg-secondary">Bootstrap 5</span>
+                    </div>
+                    <p class="text-secondary small mb-0">
+                        <i class="bi bi-shield-check text-success me-1"></i> 100% Free & Open-Source Stack (No Paid APIs, No GPU Required)
+                    </p>
+                </div>
+            </div>
+
+            <hr class="border-secondary my-3">
+
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-secondary">
+                <div>&copy; SchemeSaathi — Indian Government Scheme Discovery Project (MCA).</div>
+                <div class="mt-2 mt-sm-0">
+                    <a th:href="@{/about}" class="text-secondary me-3">Viva Notes</a>
+                    <a href="https://www.myscheme.gov.in" target="_blank" rel="noopener" class="text-secondary">Official MyScheme Portal <i class="bi bi-box-arrow-up-right small"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Main JS -->
+    <script th:src="@{/js/main.js}"></script>
+</div>
+</body>
+</html>

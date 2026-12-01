@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: header('Browse Government Schemes')}"></head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!-- Header -->
+<div class="bg-primary bg-gradient text-white py-4 shadow-sm">
+    <div class="container">
+        <h2 class="fw-bold mb-1">Browse Government Schemes</h2>
+        <p class="text-light small mb-0">Explore indexed central and state welfare initiatives by sector and jurisdiction</p>
+    </div>
+</div>
+
+<div class="container my-4">
+    <!-- Filter Card -->
+    <div class="card border rounded-3 shadow-sm p-3 mb-4 bg-white">
+        <form th:action="@{/schemes}" method="GET" class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label for="categoryFilter" class="form-label small fw-bold text-muted mb-1">Filter by Category</label>
+                <select id="categoryFilter" name="category" class="form-select">
+                    <option value="All" th:selected="${selectedCategory == 'All'}">-- All Categories --</option>
+                    <option th:each="cat : ${categories}"
+                            th:value="${cat}"
+                            th:text="${cat}"
+                            th:selected="${selectedCategory == cat}">Category</option>
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label for="stateFilter" class="form-label small fw-bold text-muted mb-1">Filter by State / UT</label>
+                <select id="stateFilter" name="state" class="form-select">
+                    <option value="All" th:selected="${selectedState == 'All'}">-- All States / Central --</option>
+                    <option th:each="st : ${states}"
+                            th:value="${st}"
+                            th:text="${st}"
+                            th:selected="${selectedState == st}">State</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-primary w-100 fw-semibold">
+                    <i class="bi bi-funnel me-1"></i> Filter
+                </button>
+                <a th:href="@{/schemes}" class="btn btn-outline-secondary" title="Reset Filters">
+                    <i class="bi bi-x-circle"></i>
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Active Filters & Count Bar -->
+    <div class="d-flex justify-content-between align-items-center mb-3 text-muted small">
+        <div>
+            Showing <strong class="text-dark" th:text="${totalElements}">0</strong> schemes
+            <span th:if="${selectedCategory != 'All'}"> in &ldquo;<strong th:text="${selectedCategory}"></strong>&rdquo;</span>
+            <span th:if="${selectedState != 'All'}"> for &ldquo;<strong th:text="${selectedState}"></strong>&rdquo;</span>
+        </div>
+        <div>
+            Page <strong class="text-dark" th:text="${currentPage + 1}">1</strong> of <strong class="text-dark" th:text="${totalPages > 0 ? totalPages : 1}">1</strong>
+        </div>
+    </div>
+
+    <!-- Schemes Listing -->
+    <div th:if="${schemes != null and !#lists.isEmpty(schemes)}">
+        <div th:each="scheme : ${schemes}" class="scheme-card">
+            <div class="d-flex flex-wrap gap-2 mb-2">
+                <span class="tag-category" th:text="${scheme.category}">Category</span>
+                <span class="tag-state" th:text="${scheme.state}">State</span>
+            </div>
+
+            <h4 class="mb-2">
+                <a th:href="@{/schemes/{id}(id=${scheme.id})}" class="scheme-title" th:text="${scheme.schemeName}">
+                    Scheme Title
+                </a>
+            </h4>
+
+            <p class="text-secondary small mb-3" th:text="${scheme.description}">
+                Scheme description...
+            </p>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center pt-2 border-top gap-2">
+                <div class="small text-muted" th:if="${scheme.beneficiaryGroup != null and !scheme.beneficiaryGroup.isEmpty()}">
+                    <i class="bi bi-people me-1"></i> Beneficiaries: <span class="text-dark" th:text="${scheme.beneficiaryGroup}">Citizens</span>
+                </div>
+                <div>
+                    <a th:href="@{/schemes/{id}(id=${scheme.id})}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-eye me-1"></i> View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div th:if="${schemes == null or #lists.isEmpty(schemes)}" class="text-center py-5 bg-white rounded-3 border">
+        <i class="bi bi-inbox fs-1 text-muted mb-2"></i>
+        <h5 class="fw-bold text-dark">No schemes found matching the selected filters.</h5>
+        <a th:href="@{/schemes}" class="btn btn-outline-primary btn-sm mt-2">Reset Filters</a>
+    </div>
+
+    <!-- Pagination Controls -->
+    <nav th:if="${totalPages > 1}" aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" th:classappend="${currentPage == 0 ? 'disabled' : ''}">
+                <a class="page-link" th:href="@{/schemes(page=${currentPage - 1}, category=${selectedCategory}, state=${selectedState})}">Previous</a>
+            </li>
+            <li th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                class="page-item"
+                th:classappend="${currentPage == i ? 'active' : ''}">
+                <a class="page-link"
+                   th:href="@{/schemes(page=${i}, category=${selectedCategory}, state=${selectedState})}"
+                   th:text="${i + 1}">1</a>
+            </li>
+            <li class="page-item" th:classappend="${currentPage == totalPages - 1 ? 'disabled' : ''}">
+                <a class="page-link" th:href="@{/schemes(page=${currentPage + 1}, category=${selectedCategory}, state=${selectedState})}">Next</a>
+            </li>
+        </ul>
+    </nav>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

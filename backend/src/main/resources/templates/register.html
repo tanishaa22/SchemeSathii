@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/header :: header-meta('Register - SchemeSaathi')}"></th:block>
+    <style>
+        .register-container {
+            max-width: 820px;
+            margin: 30px auto 60px auto;
+        }
+        .register-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+        .section-header {
+            border-bottom: 2px solid #eff6ff;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+        .category-pill-box {
+            display: inline-block;
+            margin: 4px;
+        }
+        .category-input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+        }
+        .category-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+        }
+        .category-pill-btn:hover {
+            background-color: #e2e8f0;
+            border-color: #94a3b8;
+            color: #0f172a;
+            transform: translateY(-1px);
+        }
+        .category-input:checked + .category-pill-btn,
+        .category-input:checked ~ .category-pill-btn,
+        .category-pill-btn.is-active {
+            background-color: #2563eb !important;
+            border-color: #1d4ed8 !important;
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28) !important;
+            transform: translateY(-1px);
+        }
+        .category-input:checked + .category-pill-btn i,
+        .category-input:checked ~ .category-pill-btn i,
+        .category-pill-btn.is-active i {
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <div class="register-container">
+
+        <!-- Header -->
+        <div class="text-center mb-4">
+            <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle p-3 mb-2">
+                <i class="bi bi-person-plus-fill fs-2"></i>
+            </div>
+            <h3 class="fw-bold text-dark mb-1">Citizen Registration Form</h3>
+            <p class="text-muted small">Create your profile to receive personalized scheme recommendations based on your location and occupation</p>
+        </div>
+
+        <div class="register-card p-4 p-md-5">
+
+            <!-- Error Banner -->
+            <div th:if="${errorMessage != null}" class="alert alert-danger d-flex align-items-center gap-2 py-2 mb-4" role="alert">
+                <i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i>
+                <div th:text="${errorMessage}">Error message</div>
+            </div>
+
+            <form th:action="@{/register}" th:object="${registerRequest}" method="POST">
+
+                <!-- SECTION 1: ACCOUNT CREDENTIALS -->
+                <div class="section-header d-flex align-items-center gap-2">
+                    <span class="badge bg-primary rounded-pill">1</span>
+                    <h5 class="fw-bold text-dark mb-0">Basic Account Information</h5>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <!-- Full Name -->
+                    <div class="col-md-6">
+                        <label for="fullName" class="form-label fw-semibold text-secondary small">Full Name <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="bi bi-person text-muted"></i></span>
+                            <input type="text" id="fullName" th:field="*{fullName}" class="form-control" placeholder="e.g. Ramesh Kumar" required>
+                        </div>
+                        <div class="text-danger small mt-1" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="col-md-6">
+                        <label for="email" class="form-label fw-semibold text-secondary small">Email Address <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="bi bi-envelope text-muted"></i></span>
+                            <input type="email" id="email" th:field="*{email}" class="form-control" placeholder="e.g. ramesh@example.com" required>
+                        </div>
+                        <div class="text-danger small mt-1" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                    </div>
+
+                    <!-- Mobile Number -->
+                    <div class="col-md-4">
+                        <label for="mobileNumber" class="form-label fw-semibold text-secondary small">Mobile Number</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light">+91</span>
+                            <input type="tel" id="mobileNumber" th:field="*{mobileNumber}" class="form-control" placeholder="10-digit mobile number">
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="col-md-4">
+                        <label for="password" class="form-label fw-semibold text-secondary small">Password (Min. 6 chars) <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="bi bi-lock text-muted"></i></span>
+                            <input type="password" id="password" th:field="*{password}" class="form-control" placeholder="Create password" required>
+                        </div>
+                        <div class="text-danger small mt-1" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="col-md-4">
+                        <label for="confirmPassword" class="form-label fw-semibold text-secondary small">Confirm Password <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="bi bi-shield-check text-muted"></i></span>
+                            <input type="password" id="confirmPassword" th:field="*{confirmPassword}" class="form-control" placeholder="Re-type password" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: DEMOGRAPHIC & PROFILE INFORMATION -->
+                <div class="section-header d-flex align-items-center gap-2">
+                    <span class="badge bg-primary rounded-pill">2</span>
+                    <h5 class="fw-bold text-dark mb-0">Profile & Recommendation Preferences</h5>
+                </div>
+                <p class="text-muted small mb-3">This information enables SchemeSaathi to personalize scheme recommendations for your eligibility.</p>
+
+                <div class="row g-3 mb-4">
+                    <!-- State -->
+                    <div class="col-md-6">
+                        <label for="state" class="form-label fw-semibold text-secondary small">State / Union Territory</label>
+                        <select id="state" th:field="*{state}" class="form-select">
+                            <option value="">-- Select Your State --</option>
+                            <option th:each="st : ${statesList}" th:value="${st}" th:text="${st}"></option>
+                        </select>
+                    </div>
+
+                    <!-- District -->
+                    <div class="col-md-6">
+                        <label for="district" class="form-label fw-semibold text-secondary small">District</label>
+                        <input type="text" id="district" th:field="*{district}" class="form-control" placeholder="e.g. Pune, Patna, Jaipur">
+                    </div>
+
+                    <!-- Age Group -->
+                    <div class="col-md-4">
+                        <label for="ageGroup" class="form-label fw-semibold text-secondary small">Age Group</label>
+                        <select id="ageGroup" th:field="*{ageGroup}" class="form-select">
+                            <option value="">-- Select Age Bracket --</option>
+                            <option th:each="ag : ${ageGroupsList}" th:value="${ag}" th:text="${ag}"></option>
+                        </select>
+                    </div>
+
+                    <!-- Occupation -->
+                    <div class="col-md-4">
+                        <label for="occupation" class="form-label fw-semibold text-secondary small">Occupation / User Type <span class="text-danger">*</span></label>
+                        <select id="occupation" th:field="*{occupation}" class="form-select" required>
+                            <option value="">-- Select Occupation --</option>
+                            <option th:each="occ : ${occupationsList}" th:value="${occ}" th:text="${occ}"></option>
+                        </select>
+                    </div>
+
+                    <!-- Residence Type (Rural / Urban) -->
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold text-secondary small d-block">Residence Area</label>
+                        <div class="d-flex gap-3 pt-1">
+                            <div class="form-check" th:each="rt : ${residenceTypesList}">
+                                <input class="form-check-input" type="radio" th:field="*{residenceType}" th:value="${rt}" th:id="'rt_' + ${rt}">
+                                <label class="form-check-label small" th:for="'rt_' + ${rt}" th:text="${rt}">Rural</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preferred Language -->
+                    <div class="col-md-12">
+                        <label for="preferredLanguage" class="form-label fw-semibold text-secondary small">Preferred Language</label>
+                        <select id="preferredLanguage" th:field="*{preferredLanguage}" class="form-select">
+                            <option value="English">English</option>
+                            <option th:each="lang : ${languagesList}" th:value="${lang}" th:text="${lang}"></option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- SECTION 3: INTERESTED CATEGORIES -->
+                <div class="section-header d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-primary rounded-pill">3</span>
+                        <h5 class="fw-bold text-dark mb-0">Welfare Categories of Interest (Select All That Apply)</h5>
+                    </div>
+                    <span id="selectedCountBadge" class="badge bg-light text-primary border rounded-pill px-3 py-1 small">
+                        0 selected
+                    </span>
+                </div>
+                <p class="text-muted small mb-3">
+                    Click each category tag to select/deselect. SchemeSaathi will prioritize these sectors in your personalized recommendations:
+                </p>
+
+                <div class="mb-4">
+                    <div class="d-flex flex-wrap gap-2" id="categoriesContainer">
+                        <div th:each="cat, iterStat : ${categoriesList}" class="category-pill-box">
+                            <input type="checkbox" name="interestedCategories" th:value="${cat}" 
+                                   th:id="'cat_' + ${iterStat.index}" class="category-input"
+                                   th:checked="${registerRequest.interestedCategories != null and registerRequest.interestedCategories.contains(cat)}">
+                            <label th:for="'cat_' + ${iterStat.index}" class="category-pill-btn" th:id="'cat_lbl_' + ${iterStat.index}">
+                                <i class="bi bi-tag-fill me-1 text-primary cat-icon"></i>
+                                <span th:text="${cat}">Category</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-3 border-top d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
+                    <button type="submit" class="btn btn-primary px-4 py-2 fw-semibold rounded-3 shadow-sm w-100 w-sm-auto">
+                        <i class="bi bi-check2-circle me-1"></i> Complete Registration & Create Profile
+                    </button>
+                    <div class="text-center text-sm-end">
+                        <span class="text-muted small">Already registered?</span>
+                        <a th:href="@{/login}" class="fw-semibold text-primary small ms-1 text-decoration-none">
+                            Sign In Here <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const inputs = document.querySelectorAll('.category-input');
+        const countBadge = document.getElementById('selectedCountBadge');
+
+        function updateCategoryUI(input) {
+            const index = input.id.replace('cat_', '');
+            const label = document.getElementById('cat_lbl_' + index);
+            const icon = label ? label.querySelector('.cat-icon') : null;
+
+            if (input.checked) {
+                if (label) label.classList.add('is-active');
+                if (icon) {
+                    icon.classList.remove('bi-tag-fill', 'text-primary');
+                    icon.classList.add('bi-check-circle-fill', 'text-white');
+                }
+            } else {
+                if (label) label.classList.remove('is-active');
+                if (icon) {
+                    icon.classList.remove('bi-check-circle-fill', 'text-white');
+                    icon.classList.add('bi-tag-fill', 'text-primary');
+                }
+            }
+        }
+
+        function updateCount() {
+            const totalChecked = document.querySelectorAll('.category-input:checked').length;
+            if (countBadge) {
+                countBadge.textContent = totalChecked + ' selected';
+                if (totalChecked > 0) {
+                    countBadge.className = 'badge bg-primary text-white rounded-pill px-3 py-1 small shadow-sm';
+                } else {
+                    countBadge.className = 'badge bg-light text-primary border rounded-pill px-3 py-1 small';
+                }
+            }
+        }
+
+        inputs.forEach(input => {
+            updateCategoryUI(input);
+            input.addEventListener('change', function () {
+                updateCategoryUI(this);
+                updateCount();
+            });
+        });
+
+        updateCount();
+    });
+</script>
+
+</body>
+</html>

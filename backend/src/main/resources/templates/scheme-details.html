@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: header(${scheme.schemeName})}"></head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!-- Breadcrumb -->
+<div class="bg-white border-bottom py-2">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 small">
+                <li class="breadcrumb-item"><a th:href="@{/}">Home</a></li>
+                <li class="breadcrumb-item"><a th:href="@{/schemes}">Schemes</a></li>
+                <li class="breadcrumb-item active text-truncate" style="max-width: 350px;" th:text="${scheme.schemeName}">Scheme</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row g-4">
+        <!-- Main Details Column -->
+        <div class="col-lg-8">
+            <div class="card border rounded-4 shadow-sm p-4 mb-4">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <span class="tag-category" th:text="${scheme.category}">Category</span>
+                    <span class="tag-state" th:text="${scheme.state}">State</span>
+                </div>
+
+                <h2 class="fw-bold text-primary mb-3" th:text="${scheme.schemeName}">Scheme Title</h2>
+
+                <!-- Target Beneficiary -->
+                <div class="mb-4 text-muted" th:if="${scheme.beneficiaryGroup != null and !scheme.beneficiaryGroup.isEmpty()}">
+                    <i class="bi bi-person-badge text-primary me-1"></i>
+                    <strong>Target Beneficiaries:</strong>
+                    <span class="text-dark" th:text="${scheme.beneficiaryGroup}">Students, Farmers</span>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-4" th:if="${scheme.description != null and !scheme.description.isEmpty()}">
+                    <h5 class="fw-bold text-dark border-bottom pb-2">
+                        <i class="bi bi-file-earmark-text text-primary me-2"></i>About the Scheme
+                    </h5>
+                    <p class="text-secondary leading-relaxed" th:text="${scheme.description}">
+                        Scheme description...
+                    </p>
+                </div>
+
+                <!-- Benefits -->
+                <div class="mb-4" th:if="${scheme.benefits != null and !scheme.benefits.isEmpty()}">
+                    <h5 class="fw-bold text-dark border-bottom pb-2">
+                        <i class="bi bi-gift text-success me-2"></i>Benefits & Incentives Provided
+                    </h5>
+                    <div class="p-3 bg-success-subtle rounded-3 text-dark" th:text="${scheme.benefits}">
+                        Benefits text...
+                    </div>
+                </div>
+
+                <!-- Eligibility Criteria -->
+                <div class="mb-4" th:if="${scheme.eligibilityCriteria != null and !scheme.eligibilityCriteria.isEmpty()}">
+                    <h5 class="fw-bold text-dark border-bottom pb-2">
+                        <i class="bi bi-shield-check text-warning me-2"></i>Eligibility Criteria
+                    </h5>
+                    <div class="p-3 bg-warning-subtle rounded-3 text-dark" th:text="${scheme.eligibilityCriteria}">
+                        Eligibility guidelines...
+                    </div>
+                </div>
+
+                <!-- Application Process -->
+                <div class="mb-4" th:if="${scheme.applicationProcedure != null and !scheme.applicationProcedure.isEmpty()}">
+                    <h5 class="fw-bold text-dark border-bottom pb-2">
+                        <i class="bi bi-send-check text-info me-2"></i>Application Procedure
+                    </h5>
+                    <p class="text-secondary" th:text="${scheme.applicationProcedure}">
+                        How to apply instructions...
+                    </p>
+                </div>
+
+                <!-- Disclaimer Notice inside Scheme -->
+                <div class="alert alert-secondary small d-flex gap-2 align-items-center mb-0 mt-3">
+                    <i class="bi bi-info-circle-fill text-primary fs-5"></i>
+                    <div>
+                        Please note: SchemeSaathi does not process applications or guarantee benefit sanctions.
+                        Always verify latest guidelines on the official government website.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar / Actions -->
+        <div class="col-lg-4">
+            <div class="card border rounded-4 shadow-sm p-4 sticky-top" style="top: 85px;">
+                <h5 class="fw-bold text-dark mb-3">Quick Actions</h5>
+
+                <div th:if="${scheme.officialWebsite != null and !scheme.officialWebsite.isEmpty()}" class="mb-3">
+                    <a th:href="${scheme.officialWebsite}" target="_blank" rel="noopener noreferrer" class="btn btn-success w-100 py-2 fw-semibold">
+                        <i class="bi bi-box-arrow-up-right me-1"></i> Visit Official Portal
+                    </a>
+                </div>
+
+                <a th:href="@{/schemes}" class="btn btn-outline-primary w-100 mb-2">
+                    <i class="bi bi-grid me-1"></i> Browse More Schemes
+                </a>
+
+                <a th:href="@{/}" class="btn btn-outline-secondary w-100">
+                    <i class="bi bi-search me-1"></i> New NLP Search
+                </a>
+
+                <hr class="my-4">
+
+                <h6 class="fw-bold text-dark small text-uppercase">Scheme Metadata</h6>
+                <ul class="list-unstyled small text-muted mb-0">
+                    <li class="mb-2"><strong>Database ID:</strong> <span th:text="${scheme.id}">1</span></li>
+                    <li class="mb-2"><strong>Category:</strong> <span th:text="${scheme.category}">Category</span></li>
+                    <li class="mb-2"><strong>State:</strong> <span th:text="${scheme.state}">State</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>
